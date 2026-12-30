@@ -7,29 +7,25 @@
 #include <WiFi.h>
 #include <BlynkSimpleEsp32.h>
 
-char ssid[] = "Wokwi-GUEST";
-char pass[] = "";
+char ssid[] = "YOUR_WIFI_NAME";
+char pass[] = "YOUR_WIFI_PASSWORD";
 
-#define LED_PIN 2
+#define LED_PIN 23
 
-// Receive the LED state from Blynk Virtual Pin V0.
 BLYNK_WRITE(V0)
 {
   int ledState = param.asInt();
   digitalWrite(LED_PIN, ledState);
 
-  Serial.print("LED Status: ");
-  Serial.println(ledState ? "ON" : "OFF");
+  Serial.println(ledState ? "LED ON" : "LED OFF");
 }
 
 void setup()
 {
   Serial.begin(115200);
-
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
 
-  Serial.println("Connecting to Blynk...");
   Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
 }
 
